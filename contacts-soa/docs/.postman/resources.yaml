@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: b9599e9e-c060-4364-84f7-9b979dcf8362
+
+localResources:
+  collections:
+    - ../Contacts SOA - tests REST + SOAP
+  specs:
+    - ../openapi.json

@@ -1,0 +1,26 @@
+$kind: http-request
+name: S5. validerEmail pas-un-email -> false
+url: "{{soapUrl}}"
+method: POST
+headers:
+  Content-Type: text/xml; charset=utf-8
+  SOAPAction: '""'
+body:
+  type: text
+  content: |-
+    <?xml version="1.0" encoding="UTF-8"?>
+    <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://contacts.example.tn/">
+      <soapenv:Header/>
+      <soapenv:Body>
+        <ns:validerEmail>
+          <email>pas-un-email</email>
+        </ns:validerEmail>
+      </soapenv:Body>
+    </soapenv:Envelope>
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("return = false", () => pm.expect(pm.response.text()).to.include("<return>false</return>"));
+    language: text/javascript
+order: 5000

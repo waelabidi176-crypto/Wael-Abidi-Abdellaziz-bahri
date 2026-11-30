@@ -1,0 +1,16 @@
+# Java / Maven
+target/
+*.war
+*.jar
+# Base H2 locale
+rest-api/data/
+# IDE
+.idea/
+*.iml
+.vscode/
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins*
+.packages
+pubspec.lock

@@ -1,0 +1,8 @@
+$kind: collection
+description: "Lancer dans l'ordre (Collection Runner). Variables : restBase, soapUrl, token, email, contactId."
+variables:
+  restBase: http://localhost:8081
+  soapUrl: http://localhost:8080/contacts-soap/ValidationContact
+  token: ""
+  email: ""
+  contactId: ""

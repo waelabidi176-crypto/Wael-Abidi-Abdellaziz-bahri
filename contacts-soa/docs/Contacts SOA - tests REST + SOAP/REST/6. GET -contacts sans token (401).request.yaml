@@ -1,0 +1,11 @@
+$kind: http-request
+name: 6. GET /contacts sans token (401)
+url: "{{restBase}}/contacts"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 401", () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 6000

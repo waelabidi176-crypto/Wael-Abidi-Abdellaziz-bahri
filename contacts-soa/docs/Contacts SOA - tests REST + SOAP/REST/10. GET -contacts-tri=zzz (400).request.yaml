@@ -1,0 +1,14 @@
+$kind: http-request
+name: 10. GET /contacts?tri=zzz (400)
+url: "{{restBase}}/contacts?tri=zzz"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+queryParams:
+  tri: zzz
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 400", () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 10000

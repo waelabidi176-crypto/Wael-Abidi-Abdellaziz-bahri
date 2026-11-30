@@ -1,0 +1,26 @@
+$kind: http-request
+name: S2. validerNumero +21652836903 -> true
+url: "{{soapUrl}}"
+method: POST
+headers:
+  Content-Type: text/xml; charset=utf-8
+  SOAPAction: '""'
+body:
+  type: text
+  content: |-
+    <?xml version="1.0" encoding="UTF-8"?>
+    <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://contacts.example.tn/">
+      <soapenv:Header/>
+      <soapenv:Body>
+        <ns:validerNumero>
+          <numero>+21652836903</numero>
+        </ns:validerNumero>
+      </soapenv:Body>
+    </soapenv:Envelope>
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("return = true", () => pm.expect(pm.response.text()).to.include("<return>true</return>"));
+    language: text/javascript
+order: 2000

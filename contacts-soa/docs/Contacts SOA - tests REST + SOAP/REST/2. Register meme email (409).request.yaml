@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{restBase}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":"{{email}}","password":"secret1","confirmPassword":"secret1"}'
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 409", () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 2000

@@ -1,0 +1,12 @@
+$kind: http-request
+name: 13. DELETE /contacts/{id} (204)
+url: "{{restBase}}/contacts/{{contactId}}"
+method: DELETE
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 204", () => pm.response.to.have.status(204));
+    language: text/javascript
+order: 13000

@@ -1,0 +1,17 @@
+$kind: http-request
+name: 7. POST /contacts (201) -> sauvegarde id
+url: "{{restBase}}/contacts"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: '{"nom":"Ben Ali","prenom":"Ahmed","telephone":"52836903","email":"ahmed@mail.tn"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("contactId", pm.response.json().id);
+    language: text/javascript
+order: 7000

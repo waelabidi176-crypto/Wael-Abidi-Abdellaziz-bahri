@@ -1,0 +1,17 @@
+$kind: http-request
+name: 12. PUT /contacts/{id} (200)
+url: "{{restBase}}/contacts/{{contactId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: '{"nom":"Ben Salah","prenom":"Ahmed","telephone":"52836903"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      pm.test("nom modifie", () => pm.expect(pm.response.json().nom).to.eql("Ben Salah"));
+    language: text/javascript
+order: 12000

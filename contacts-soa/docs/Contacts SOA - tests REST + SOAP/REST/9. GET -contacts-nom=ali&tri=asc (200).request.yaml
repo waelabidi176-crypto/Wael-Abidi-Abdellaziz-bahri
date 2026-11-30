@@ -1,0 +1,17 @@
+$kind: http-request
+name: 9. GET /contacts?nom=ali&tri=asc (200)
+url: "{{restBase}}/contacts?nom=ali&tri=asc"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+queryParams:
+  nom: ali
+  tri: asc
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      pm.test("au moins 1 contact", () => pm.expect(pm.response.json().length).to.be.at.least(1));
+    language: text/javascript
+order: 9000

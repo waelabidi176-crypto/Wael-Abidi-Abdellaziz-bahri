@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  WSDL du service SOAP ValidationContact (document/literal, SOAP 1.1).
+  Version de reference. Le WSDL "officiel" est celui genere par GlassFish :
+    curl "http://localhost:8080/contacts-soap/ValidationContact?wsdl" -o ValidationContact.wsdl
+  (vous pouvez ecraser ce fichier par le WSDL genere avant la remise).
+-->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://contacts.example.tn/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             targetNamespace="http://contacts.example.tn/"
+             name="ValidationContact">
+
+  <types>
+    <xsd:schema targetNamespace="http://contacts.example.tn/" version="1.0">
+      <xsd:element name="validerNumero" type="tns:validerNumero"/>
+      <xsd:element name="validerNumeroResponse" type="tns:validerNumeroResponse"/>
+      <xsd:element name="validerEmail" type="tns:validerEmail"/>
+      <xsd:element name="validerEmailResponse" type="tns:validerEmailResponse"/>
+
+      <xsd:complexType name="validerNumero">
+        <xsd:sequence>
+          <xsd:element name="numero" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="validerNumeroResponse">
+        <xsd:sequence>
+          <xsd:element name="return" type="xsd:boolean"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="validerEmail">
+        <xsd:sequence>
+          <xsd:element name="email" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="validerEmailResponse">
+        <xsd:sequence>
+          <xsd:element name="return" type="xsd:boolean"/>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </types>
+
+  <message name="validerNumero">
+    <part name="parameters" element="tns:validerNumero"/>
+  </message>
+  <message name="validerNumeroResponse">
+    <part name="parameters" element="tns:validerNumeroResponse"/>
+  </message>
+  <message name="validerEmail">
+    <part name="parameters" element="tns:validerEmail"/>
+  </message>
+  <message name="validerEmailResponse">
+    <part name="parameters" element="tns:validerEmailResponse"/>
+  </message>
+
+  <portType name="ValidationContactService">
+    <operation name="validerNumero">
+      <input message="tns:validerNumero"/>
+      <output message="tns:validerNumeroResponse"/>
+    </operation>
+    <operation name="validerEmail">
+      <input message="tns:validerEmail"/>
+      <output message="tns:validerEmailResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="ValidationContactServicePortBinding" type="tns:ValidationContactService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+    <operation name="validerNumero">
+      <soap:operation soapAction=""/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="validerEmail">
+      <soap:operation soapAction=""/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="ValidationContact">
+    <port name="ValidationContactServicePort" binding="tns:ValidationContactServicePortBinding">
+      <soap:address location="http://localhost:8080/contacts-soap/ValidationContact"/>
+    </port>
+  </service>
+</definitions>

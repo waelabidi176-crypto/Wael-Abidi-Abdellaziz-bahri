@@ -1,0 +1,17 @@
+$kind: http-request
+name: 5. Login (200) -> sauvegarde le token
+url: "{{restBase}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"email":"{{email}}","password":"secret1"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      pm.test("token present", () => pm.expect(pm.response.json().token).to.be.a("string"));
+      pm.collectionVariables.set("token", pm.response.json().token);
+    language: text/javascript
+order: 5000

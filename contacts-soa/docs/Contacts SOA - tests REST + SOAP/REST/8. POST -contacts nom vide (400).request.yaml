@@ -1,0 +1,15 @@
+$kind: http-request
+name: 8. POST /contacts nom vide (400)
+url: "{{restBase}}/contacts"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: '{"nom":"","prenom":"X","telephone":"52836903"}'
+scripts:
+  - type: afterResponse
+    code: pm.test("Statut 400", () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 8000
